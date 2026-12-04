@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catur</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Catur</h1>
+  </header>
+
+  <main class="app">
+    <div id="board" class="board" role="group" aria-label="Papan catur"></div>
+
+    <aside class="panel">
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <div class="captured" aria-label="Bidak yang sudah dimakan">
+        <div id="captured-w" class="captured-row" title="Dimakan putih"></div>
+        <div id="captured-b" class="captured-row" title="Dimakan hitam"></div>
+      </div>
+
+      <div class="controls">
+        <label class="field">
+          <span>Mode</span>
+          <select id="mode">
+            <option value="ai">Lawan komputer</option>
+            <option value="pvp">Dua pemain</option>
+          </select>
+        </label>
+        <label class="field" id="level-field">
+          <span>Tingkat</span>
+          <select id="level">
+            <option value="1">Mudah</option>
+            <option value="2" selected>Sedang</option>
+            <option value="3">Sulit</option>
+          </select>
+        </label>
+        <div class="buttons">
+          <button type="button" id="new-game">Game baru</button>
+          <button type="button" id="undo">Batalkan langkah</button>
+          <button type="button" id="flip">Putar papan</button>
+        </div>
+      </div>
+
+      <section class="history">
+        <h2>Langkah</h2>
+        <ol id="moves"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <dialog id="promo" aria-label="Pilih bidak promosi">
+    <p>Promosikan pion menjadi:</p>
+    <div class="promo-choices">
+      <button type="button" data-p="Q" aria-label="Menteri"></button>
+      <button type="button" data-p="R" aria-label="Benteng"></button>
+      <button type="button" data-p="B" aria-label="Gajah"></button>
+      <button type="button" data-p="N" aria-label="Kuda"></button>
+    </div>
+  </dialog>
+
+  <script src="engine.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
